@@ -2,7 +2,6 @@
 #pragma warning(disable:6031)
 
 #include <stdio.h>
-#include <stdlib.h>
 
 // 2차원 평면 상의 점
 typedef struct dot2D
@@ -33,7 +32,7 @@ int main(void)
 		puts("직각삼각형X");
 	return 0;
 }
-
+// 좌표 배열 이동하면서 x, y좌표 각각 입력 받아 저장
 void inputDots(Triangle* tri, size_t n)
 {
 	for (size_t i = 0; i < n; i++)
@@ -42,7 +41,7 @@ void inputDots(Triangle* tri, size_t n)
 		scanf("%lf, %lf", &tri->Dots[i].x, &tri->Dots[i].y);
 	}
 }
-
+// 좌표 배열 이동하면서 x, y좌표 각각 출력
 void showDots(const Triangle* tri, size_t n)
 {
 	for (size_t i = 0; i < n; i++)
@@ -51,6 +50,7 @@ void showDots(const Triangle* tri, size_t n)
 
 int isRAT(const Triangle* tri)
 {
+	// 각 변의 길이의 제곱을 저장함
 	double AB, BC, CA;
 	AB = distanceSquared(tri->Dots[0], tri->Dots[1]);
 	BC = distanceSquared(tri->Dots[1], tri->Dots[2]);
