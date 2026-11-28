@@ -174,5 +174,109 @@ size_t getFirstStd(STD* lst, size_t n)
 - 구조체 포인터 (lst + i)->score  || 인덱스 연산 lst[i].score  || 역참조 (*(lst + i)).score
 - 주소 구하려면 &만 붙이면 되고.
 
+# 실습과제 4
+```c
+#define _CRT_SECURE_NO_WARNINGS
+#pragma warning(disable:6031)
+```
+- 문자 문자열 관련 함수들 보안 경고 무시용 & 반환값 관련 경고 무시용
+```c
+#include <stdio.h>
+```
+- stdio.h 파일을 포함하라
+```c
+typedef struct dot2D {
+	double x, y;
+} dot2D;
+```
+- 2차원 평면 상의 점을 표현할 구조체
+```c
+typedef struct triangle {
+	dot2D Dots[3];
+} Triangle;
+```
+- 좌표 3개로 표현할 삼각형 구조체
+```c
+void inputDots(Triangle* tri, size_t n);
+void showDots(const Triangle* tri, size_t n);
+int isRAT(const Triangle* tri);  // Right-Angle Triangle
+double distanceSquared(const dot2D d1, const dot2D d2);
+```
+- 좌표 입력 받는 함수
+- 좌표 출력하는 함수
+- 직각삼각형 판단하는 함수
+- 각 변의 길이 제곱을 구하는 함수
+```c
+int main(void)
+```
+- main 함수 시작
+```c
+	Triangle tri = { { 0, 0 } };
+```
+- 삼각형 변수 초기화
+```c
+	inputDots(&tri, 3);
+	showDots(&tri, 3);
+```
+- 함수 호출
+```c
+	if (isRAT(&tri))
+		puts("직각삼각형O");
+	else
+		puts("직각삼각형X");
+```
+- 직각삼각형 판단
+```c
+	return 0;
+```
+- 0을 반환하고 main 함수 정상 종료
+```c
+void inputDots(Triangle* tri, size_t n) {
+	for (size_t i = 0; i < n; i++) {
+		printf("%zu번째 점 입력 (예시: 4, 5): ", i + 1);
+		scanf("%lf, %lf", &tri->Dots[i].x, &tri->Dots[i].y);
+	}
+}
+```
+- 좌표 배열 이동하면서 x, y좌표 각각 입력 받아 저장
+```c
+void showDots(const Triangle* tri, size_t n)
+	for (size_t i = 0; i < n; i++)
+		printf("%zu번째 점(x, y) : (%.2f, %.2f) \n", i + 1, tri->Dots[i].x, tri->Dots[i].y);
+```
+- 좌표 배열 이동하면서 x, y좌표 각각 출력
+```c
+int isRAT(const Triangle* tri)
+	double AB, BC, CA;
+```
+- 각 변의 길이의 제곱을 저정할 변수들
+```c
+	AB = distanceSquared(tri->Dots[0], tri->Dots[1]);
+	BC = distanceSquared(tri->Dots[1], tri->Dots[2]);
+	CA = distanceSquared(tri->Dots[2], tri->Dots[0]);
+```
+- 점 사이의 거리를 구하는 함수에 좌표 2개씩 던져주고 변의 길이 제곱을 구함
+```c
+	return ((AB + BC == CA) || (BC + CA == AB) || (CA + AB == BC));
+```
+- 피타고라스 법칙을 만족하는지 판단
+```c
+double distanceSquared(const dot2D d1, const dot2D d2)
+	double dx = d1.x - d2.x;
+	double dy = d1.y - d2.y;
+```
+- 받은 두 점에서 x좌표 차이, y좌표 차이 구하고
+```c
+	return dx * dx + dy * dy;
+```
+- 제곱의 합을 구해서 리턴함
+
+### 실행결과
+<img width="303" height="182" alt="image" src="https://github.com/user-attachments/assets/748710f9-3478-48bb-90d1-033393fae032" />
+<img width="292" height="171" alt="image" src="https://github.com/user-attachments/assets/a5600cbf-e7e7-4aca-a83a-af205d07fdbb" />
+
+
+
+
 
 
