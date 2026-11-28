@@ -2,7 +2,6 @@
 #pragma warning(disable:6031)
 
 #include <stdio.h>
-#include <stdlib.h>
 #include <math.h>
 
 // 2차원 평면 상의 점
