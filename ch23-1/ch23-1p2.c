@@ -1,5 +1,5 @@
 // 학생 3명 중 최고 성적인 학생을 구하는 프로그램
-// 함수의 리턴형으로 사용자 정의 자료형을 쓸 수 있다.
+// 함수의 리턴형으로 사용자 정의 자료형을 쓸 수 있다. 1
 
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
