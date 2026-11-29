@@ -150,10 +150,8 @@ void put_data(const Student* lst, const size_t n) {
 ```c
 Student get_best(const Student* lst, const size_t n)
 	size_t topIdx = 0;
-	Student bestStudent;
 ```
 - 성적이 가장 좋은 학생을 0번 학생으로 임시 설정
-- 구한 성적이 가장 좋은 학생을 저장할 구조체 변수
 ```c
 	for (size_t i = 1; i < n; i++)
 		if (lst[i].score > lst[topIdx].score)
@@ -161,12 +159,17 @@ Student get_best(const Student* lst, const size_t n)
 ```
 - 성적만 비교해서 가장 성적이 좋은 학생의 인덱스를 찾음
 ```c
-	return bestStudent = lst[topIdx];
+	return lst[topIdx];
 ```
 - 성적이 가장 좋은 학생의 정보를 리턴.
 
 ### 실행결과
 <img width="310" height="231" alt="image" src="https://github.com/user-attachments/assets/e75c013a-9a72-416b-bfc5-6fcd4c7d2fda" />
+
+- 복습
+  - 배열 ```arr[i] == *(arr + i)``` 값 |  ```&arr[i] == (arr + i)``` 주소
+  - 구조체 (배열) ```(lst + i)``` i번째 구조체 변수 주소 | ```(*(lst + i)) == lst[i]``` i번째 구조체 변수 자체
+  - 멤버 접근 ```(lst + i)->name == (*(lst + i)).name == lst[i].name```
 
 
 
