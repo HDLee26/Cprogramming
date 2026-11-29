@@ -170,6 +170,102 @@ Student get_best(const Student* lst, const size_t n)
   - 배열 ```arr[i] == *(arr + i)``` 값 |  ```&arr[i] == (arr + i)``` 주소
   - 구조체 (배열) ```(lst + i)``` i번째 구조체 변수 주소 | ```(*(lst + i)) == lst[i]``` i번째 구조체 변수 자체
   - 멤버 접근 ```(lst + i)->name == (*(lst + i)).name == lst[i].name```
+ 
+# 실습과제 3
+```c
+#define _CRT_SECURE_NO_WARNINGS
+#pragma warning(disable:6031)
+```
+- 문자열 관련 함수들의 보안 경고 무시용 & 리턴값 관련 경고 방지용
+```c
+#include <stdio.h>
+#include <string.h>
+```
+- stdio.h, string.h 파일을 포함하라
+```c
+typedef struct student {
+	char name[15];
+	int score;
+} Student;
+```
+- 이름 성적 저장할 구조체 정의하고 Student 자료형 이름 붙임
+```c
+void get_data(Student* lst, const size_t n);
+void put_data(const Student* lst, const size_t n);
+Student get_first(const Student* lst, const size_t n);
+```
+- 정보 입력 받는 함수, 구조체 변수 정보 출력하는 함수, 명부상 가장 앞에 나오는 학생을 찾는 함수
+```c
+int main(void)
+```
+- main 함수 시작
+```c
+	Student stdList[3] = { { { '\0' }, 0 } };
+	size_t n = sizeof(stdList) / sizeof(stdList[0]);
+	Student firstStudent;
+```
+- 학생 3명분의 이름과 성적을 저장하기 위해 배열로 선언
+- 학생 수
+- 명부상 가장 앞에 나오는 학생의 이름과 성적을 저장할 구조체 변수
+```c
+	get_data(stdList, n);
+	put_data(stdList, n);
+	firstStudent = get_first(stdList, n);
+```
+- 함수 호출
+```c
+	printf("명부에서 가장 먼저 나오는 학생 이름: %s 성적: %d \n", firstStudent.name, firstStudent.score);
+```
+- 결과 출력
+```c
+	return 0;
+```
+- 0을 반환하고 main 함수 정상 종료
+```c
+void get_data(Student* lst, const size_t n) {
+	for (size_t i = 0; i < n; i++) {
+		fputs("이름을 입력하시오: ", stdout);
+		if (fgets(lst[i].name, sizeof(lst[i].name), stdin) != NULL)
+			lst[i].name[strcspn(lst[i].name, "\n")] = '\0';
+
+		printf("성적을 입력하시오: ");
+		scanf("%d", &lst[i].score);
+		getchar();
+	}
+}
+```
+- 학생 3명의 이름과 성적을 입력 받는 함수
+```c
+void put_data(const Student* lst, const size_t n) {
+	for (size_t i = 0; i < n; i++)
+		printf("이름: %s 성적: %d \n", lst[i].name, lst[i].score);
+}
+```
+- 학생 3명의 이름과 성적을 출력하는 함수
+```c
+Student get_first(const Student* lst, const size_t n)
+	size_t firstIdx = 0;
+```
+- 0번째 학생을 가장 먼저 나오는 학생으로 임시 설정
+```c
+	for (size_t i = 1; i < n; i++)
+		if (strcmp(lst[i].name, lst[firstIdx].name) < 0)
+```
+- 나머지 두 명의 이름을 비교해서
+```c
+			firstIdx = i;
+```
+- 앞에 나오는 이름으로 firstIdx 갱신
+```c
+	return lst[firstIdx];
+```
+- 가장 앞에 나오는 학생의 정보를 리턴함.
+- strcmp는 두 문자열을 1바이트씩 비교하는데 한글은 utf-8 기준 한 글자당 3바이트씩 해석하니까 문제가 있을 수도?
+
+### 실행결과
+<img width="432" height="230" alt="image" src="https://github.com/user-attachments/assets/ade26bcc-0816-450a-a339-3f36c7188890" />
+
+
 
 
 
