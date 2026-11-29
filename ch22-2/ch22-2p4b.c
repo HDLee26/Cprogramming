@@ -1,3 +1,7 @@
+// 3점을 입력 받아 직각삼각형인지 판단하는 프로그램
+// 이중 구조체 연습b
+// 변의 길이의 제곱을 배열에 넣었음
+
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 
