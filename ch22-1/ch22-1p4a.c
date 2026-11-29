@@ -1,4 +1,6 @@
 // 구조체 연습3a
+// strtod 함수 연습 
+
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 #include <stdio.h>
