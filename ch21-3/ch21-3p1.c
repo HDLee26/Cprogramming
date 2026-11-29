@@ -1,3 +1,4 @@
+// strcat 이용해 배열에 빈 공간이 있는 동안에 계속 문자열 입력 받아 이어붙이는 프로그램
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <string.h>
