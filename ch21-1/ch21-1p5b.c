@@ -1,4 +1,4 @@
-// 입력 받은 문자열을 scanf("%c")만 이용해서 옮기기
+// 입력 받은 문자열을 scanf("%c")만 이용해서 옮기기b
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 
