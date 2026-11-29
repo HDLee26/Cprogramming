@@ -1,3 +1,6 @@
+// 학생 3명 중 최고 성적인 학생을 구하는 프로그램
+// ch23-1p2.c와 동일 문제
+
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 #include <stdio.h>
