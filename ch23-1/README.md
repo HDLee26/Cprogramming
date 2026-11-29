@@ -76,4 +76,98 @@ void put_data(Student std) {
 ### 실행결과
 <img width="315" height="150" alt="image" src="https://github.com/user-attachments/assets/33f6a678-71f0-4dee-84a5-bf22026a202e" />
 
+# 실습과제 2
+```c
+#define _CRT_SECURE_NO_WARNINGS
+#pragma warning(disable:6031)
+```
+- 문자열 관련 함수들의 보안 경고 무시용 & 리턴값 관련 경고 방지용
+```c
+#include <stdio.h>
+#include <string.h>
+```
+- stdio.h, string.h 파일을 포함하라
+```c
+typedef struct student {
+	char name[15];
+	int score;
+} Student;
+```
+- 이름 성적 저장할 구조체 정의하고 Student 자료형 이름 붙임
+```c
+void get_data(Student* lst, const size_t n);
+void put_data(const Student* lst, const size_t n);
+Student get_best(const Student* lst, const size_t n);
+```
+- 정보 입력 받는 함수, 구조체 변수 정보 출력하는 함수, 성적이 가장 좋은 학생을 찾는 함수
+```c
+int main(void)
+```
+- main 함수 시작
+```c
+	Student stdList[3] = { { { '\0' }, 0 } };
+	size_t n = sizeof(stdList) / sizeof(stdList[0]);
+	Student bestStudent;
+```
+- 학생 3명분의 이름과 성적을 저장하기 위해 배열로 선언
+- 학생 수
+- 가장 성적이 좋은 학생의 이름과 성적을 저장할 구조체 변수
+```c
+	get_data(stdList, n);
+	put_data(stdList, n);
+	bestStudent = get_best(stdList, n);
+```
+- 함수 호출
+```c
+	printf("최우수학생 이름: %s 성적: %d \n", bestStudent.name, bestStudent.score);
+```
+- 결과 출력
+```c
+	return 0;
+```
+- 0을 반환하고 main 함수 정상 종료
+```c
+void get_data(Student* lst, const size_t n)
+	for (size_t i = 0; i < n; i++)
+		fputs("이름을 입력하시오: ", stdout);
+		if (fgets(lst[i].name, sizeof(lst[i].name), stdin) != NULL)
+			lst[i].name[strcspn(lst[i].name, "\n")] = '\0';
+```
+- 이름 입력 받음. name 자체도 배열이라 & 필요없음.
+```c
+		printf("성적을 입력하시오: ");
+		scanf("%d", &lst[i].score);
+		getchar();
+```
+- 성적 입력 받음. score는 일반변수라 & 필요함. getchar() 버퍼에 남은 '\n' 읽어서 지우는 용도.
+```c
+void put_data(const Student* lst, const size_t n) {
+	for (size_t i = 0; i < n; i++)
+		printf("이름: %s 성적: %d \n", lst[i].name, lst[i].score);
+}
+```
+- 구조체 배열 돌면서 각 학생의 이름과 성적을 출력하는 함수
+```c
+Student get_best(const Student* lst, const size_t n)
+	size_t topIdx = 0;
+	Student bestStudent;
+```
+- 성적이 가장 좋은 학생을 0번 학생으로 임시 설정
+- 구한 성적이 가장 좋은 학생을 저장할 구조체 변수
+```c
+	for (size_t i = 1; i < n; i++)
+		if (lst[i].score > lst[topIdx].score)
+			topIdx = i;
+```
+- 성적만 비교해서 가장 성적이 좋은 학생의 인덱스를 찾음
+```c
+	return bestStudent = lst[topIdx];
+```
+- 성적이 가장 좋은 학생의 정보를 리턴.
+
+### 실행결과
+<img width="310" height="231" alt="image" src="https://github.com/user-attachments/assets/e75c013a-9a72-416b-bfc5-6fcd4c7d2fda" />
+
+
+
 
