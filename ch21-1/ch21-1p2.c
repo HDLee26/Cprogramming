@@ -1,5 +1,5 @@
 // 'q'나 'Q'를 입력할 때까지 계속 문자 입력 받는 프로그램
-
+// ch21-2p2.c 와 동일 문제
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 
