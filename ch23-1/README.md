@@ -265,6 +265,59 @@ Student get_first(const Student* lst, const size_t n)
 ### 실행결과
 <img width="432" height="230" alt="image" src="https://github.com/user-attachments/assets/ade26bcc-0816-450a-a339-3f36c7188890" />
 
+# 실습과제 4
+```c
+#include <stdio.h>
+```
+- stdio.h 파일을 포함하라
+```c
+typedef struct point {
+	int x;
+	int y;
+} Point;
+```
+- 2차원 평면의 점을 저장할 구조체 정의하고 Point로 이름 붙임
+```c
+void swap_struct(Point* po1, Point* po2) {
+	Point tmp = *po1;
+	*po1 = *po2;
+	*po2 = tmp;
+}
+```
+- 구조체 변수끼리 스왑하는 함수.
+- 구조체 변수끼리 대입 연산이 가능하고 각 멤버의 값이 복사됨.
+```c
+int main(void)
+```
+- main 함수 시작
+```c
+	Point pos1 = { 1, 2 };
+	Point pos2 = { -1, -2 };
+```
+- 구조체 변수 생성
+```c
+	puts("교환 전");
+	printf("pos1 (%d, %d) | pos2 (%d, %d) \n", pos1.x, pos1.y, pos2.x, pos2.y);
+```
+- 교환 전 두 변수가 가진 좌표
+```c
+	swap_struct(&pos1, &pos2);
+```
+- 스왑 함수 호출하고 변수의 주소를 인자로 넘김
+```c
+	puts("교환 후");
+	printf("pos1 (%d, %d) | pos2 (%d, %d) \n", pos1.x, pos1.y, pos2.x, pos2.y);
+```
+- 교환 후 두 변수가 가진 좌표
+```c
+	return 0;
+```
+- 0을 반환하고 main 함수 정상 종료
+
+### 실행결과 
+<img width="292" height="130" alt="image" src="https://github.com/user-attachments/assets/82149806-fe4a-4d9f-90e6-6114b135976f" />
+
+
 
 
 
