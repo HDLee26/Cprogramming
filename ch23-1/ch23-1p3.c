@@ -64,3 +64,5 @@ Student get_first(const Student* lst, const size_t n)
 
 	return lst[firstIdx];
 }
+
+// strcmp는 두 문자열을 1바이트씩 비교하는데 한글은 utf-8 기준 한 글자당 3바이트씩 해석하니까 문제가 있을 수도?
