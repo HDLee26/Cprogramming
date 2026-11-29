@@ -1,4 +1,5 @@
-﻿// 함수 포인터로 고칠 수 있을 듯한데.
+// 문자열 5개 입력 받고 사전상 가장 앞, 뒤에 위치한 문자열을 찾는 프로그램a
+
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 
