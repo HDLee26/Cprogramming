@@ -1,4 +1,7 @@
-﻿#include <stdio.h>
+// 멤버 변수끼리 직접 스왑
+// ch23-1p4.c와 동일 문제
+
+#include <stdio.h>
 
 typedef struct 
 {
