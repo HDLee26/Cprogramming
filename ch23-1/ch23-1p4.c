@@ -1,5 +1,6 @@
 // 구조체 변수끼리 멤버를 스왑하는 함수 작성
 // 구조체 변수끼리 대입 연산 가능
+// ch22-1p5.c와 동일 문제
 #include <stdio.h>
 
 typedef struct point
