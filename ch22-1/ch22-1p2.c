@@ -1,4 +1,6 @@
 // 구조체 연습1
+// ch23-1p1.c와 동일 문제 
+
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 
