@@ -1,4 +1,5 @@
-// 'q'나 'Q'를 입력할 때까지 계속 문자 입력 받기
+// 'q'나 'Q'를 입력할 때까지 계속 문자 입력 받기 - getchar
+// ch21-1p2.c 와 동일 문제 
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 
