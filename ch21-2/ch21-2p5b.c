@@ -1,4 +1,4 @@
-// 공백을 이용하여 단어의 개수 세기
+// 공백을 이용하여 단어의 개수 세기 - 함수
 #include <stdio.h>
 
 int count_char(const char* str, char target)
