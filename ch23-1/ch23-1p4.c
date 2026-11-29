@@ -22,11 +22,9 @@ int main(void)
 
 	puts("교환 전");
 	printf("pos1 (%d, %d) | pos2 (%d, %d) \n", pos1.x, pos1.y, pos2.x, pos2.y);
-	printf("pos1 (%p, %p) | pos2 (%p, %p) \n", &pos1.x, &pos1.y, &pos2.x, &pos2.y);
 	swap_struct(&pos1, &pos2);
 	puts("교환 후");
 	printf("pos1 (%d, %d) | pos2 (%d, %d) \n", pos1.x, pos1.y, pos2.x, pos2.y);
-	printf("pos1 (%p, %p) | pos2 (%p, %p) \n", &pos1.x, &pos1.y, &pos2.x, &pos2.y);
-
+	
 	return 0;
 }
