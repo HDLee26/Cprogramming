@@ -1,5 +1,6 @@
 // 학생 1명의 학번 이름 주소를 입력 받고 출력하는 프로그램
 // 구조체 변수를 함수로 넘기는 연습
+// ch22-2p1.c와 동일 문제
 
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
