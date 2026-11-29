@@ -1,3 +1,6 @@
+// 학생 3명 중 명부상 가장 먼저 나오는 학생을 구하는 프로그램
+// ch23-1p3.c와 동일 문제
+
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 #include <stdio.h>
@@ -22,7 +25,6 @@ int main(void)
 	printf("출석부에서 가장 먼저 나오는 학생: %s의 성적: %d \n",
 		stdList[first].name, stdList[first].score);
 	return 0;
-
 }
 
 void inputScore(STD* lst, size_t n)
