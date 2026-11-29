@@ -1,3 +1,6 @@
+// 학생 3명 중 최고 성적인 학생을 구하는 프로그램
+// 함수의 리턴형으로 사용자 정의 자료형을 쓸 수 있다.
+
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 
@@ -53,7 +56,6 @@ void put_data(const Student* lst, const size_t n)
 Student get_best(const Student* lst, const size_t n)
 {
 	size_t topIdx = 0;
-	Student bestStudent;
 
 	for (size_t i = 1; i < n; i++)
 	{
@@ -61,7 +63,7 @@ Student get_best(const Student* lst, const size_t n)
 			topIdx = i;
 	}
 
-	return bestStudent = lst[topIdx];
+	return lst[topIdx];
 }
 
 // 배열 인덱스 lst[i].name 
