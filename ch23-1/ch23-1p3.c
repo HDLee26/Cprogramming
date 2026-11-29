@@ -1,5 +1,7 @@
 // 학생 3명 중 명부상 가장 먼저 나오는 학생을 구하는 프로그램
 // 함수의 반환형으로 사용자 정의 자료형을 쓸 수 있다 2
+// ch22-2p2.c와 동일 문제
+
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 
