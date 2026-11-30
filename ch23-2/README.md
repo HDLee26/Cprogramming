@@ -7,3 +7,125 @@
   - 개발자가 원하는 값만을 모아 하나의 자료형으로 쓰기 위함
  
 # 실습과제 2
+```c
+#define _CRT_SECURE_NO_WARNINGS
+#pragma warning(disable:6031)
+```
+- 문자열 관련 함수들의 보안 경고 무시용 & 리턴값 관련 경고 방지용
+```c
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+```
+- stdio.h, string.h, stdlib.h 파일을 포함하라
+```c
+typedef struct grade {
+	char name[11];
+	int stdID;
+	int kor;
+	int eng;
+	int mat;
+	double avg;
+} StdGrade;
+```
+- 학생의 이름, 학번, 국어점수, 영어점수, 수학점수, 평균을 저장하는 구조체 정의
+```c
+void input_data(StdGrade* std);
+void calAvg(StdGrade* std);
+StdGrade getBestStd(StdGrade* stdList, size_t n);
+```
+- 구조체 변수에 값 입력 받는 함수
+- 평균 구하는 함수
+- 평균이 가장 높은 학생의 정보를 찾아 리턴하는 함수
+```c
+int main(void)
+```
+- main 함수 시작
+```c
+	StdGrade stdList[3];
+	size_t  n = sizeof(stdList) / sizeof(stdList[0]);
+	StdGrade bestStd;
+```
+- 3명의 학생의 정보를 저장하는 구조체 배열, 학생 수, 가장 평균이 높은 학생의 정보를 저장하는 구조체 변수
+```c
+	for (size_t i = 0; i < n; i++)
+		input_data(&stdList[i]);  // 
+```
+- 3번 돌면서 학생의 정보를 입력 받음. 배열의 각 구조체변수에 접근해야하므로 &붙임.
+```c
+	bestStd = getBestStd(stdList, n);
+```
+- 평균이 가장 높은 학생의 정보를 구함. stdList 배열의 (첫번째 요소의 == 첫번째 구조체 변수) 주소를 넘김.
+```c
+	puts("최우수 학생 정보");
+	printf("%s %d %d %d %f \n", bestStd.name, bestStd.kor, bestStd.eng, bestStd.mat, bestStd.avg);
+```
+- 결과 출력
+```c
+	return 0;
+```
+- 0을 반환하고 main 함수 종료
+```c
+void input_data(StdGrade* std)
+```
+- 구조체 변수에 값 입력 받는 함수. 한 구조체 변수의 주소를 인자로 받음.
+```c
+	char tmp[11];
+```
+- fgets용 문자열 임시 저장하는 배열
+```c
+	fputs("이름: ", stdout);
+	if (fgets(tmp, sizeof(tmp), stdin) != NULL)
+		tmp[strcspn(tmp, "\n")] = '\0';
+	strcpy(std->name, tmp);
+```
+- 이름 입력 받고 줄바꿈 문자 지우고 저장. 문자열 복사에 strcpy 사용.
+```c
+	fputs("학번: ", stdout);
+	if (fgets(tmp, sizeof(tmp), stdin) != NULL)
+		std->stdID = (int)strtol(tmp, NULL, 10);
+```
+- 학번 입력 받고 strtol 함수로 정수로 바꿔 저장.
+```c
+	fputs("국어: ", stdout);
+	if (fgets(tmp, sizeof(tmp), stdin) != NULL)
+		std->kor = (int)strtol(tmp, NULL, 10);
+```
+- 국어 점수 입력 받고 strtol 함수로 정수로 바꿔 저장.
+```c
+	fputs("영어: ", stdout);
+	if (fgets(tmp, sizeof(tmp), stdin) != NULL)
+		std->eng = (int)strtol(tmp, NULL, 10);
+```
+- 영어 점수 입력 받고 strtol 함수로 정수로 바꿔 저장.
+```c
+	fputs("수학: ", stdout);
+	if (fgets(tmp, sizeof(tmp), stdin) != NULL)
+		std->mat = (int)strtol(tmp, NULL, 10);
+```
+- 수학 점수 입력 받고 strtol 함수로 정수로 바꿔 저장.
+```c
+	calAvg(std);
+```
+- 받은 정보들을 이용해 평균 구하고 그 구조체 변수에 저장. 
+```c
+void calAvg(StdGrade* std) {
+	std->avg = (std->kor + std->eng + std->mat) / 3.0;
+}
+```
+- 평균 구하고 바로 구조체 변수에 저장
+```c
+StdGrade getBestStd(StdGrade* stdArr, size_t n) {
+	size_t bestIdx = 0;
+
+	for (size_t i = 1; i < n; i++)
+		if (stdArr[i].avg > stdArr[bestIdx].avg)
+			bestIdx = i;
+	return stdArr[bestIdx];
+}
+```
+- 학생 명단을 인자로 받고 그 안에서 평균이 가장 높은 학생을 찾아서 구조체 변수 형태로 리턴
+
+### 실행결과
+<img width="348" height="364" alt="image" src="https://github.com/user-attachments/assets/72517bda-4289-4796-bb4e-f742e90d83bb" />
+
