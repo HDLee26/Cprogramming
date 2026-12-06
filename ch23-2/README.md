@@ -180,5 +180,83 @@ int main(void)
 ### 실행결과
 <img width="392" height="151" alt="image" src="https://github.com/user-attachments/assets/07db97a6-28a2-4ec9-b2d7-ad4a12323630" />
 
+# 실습과제 4
+```c
+#define _CRT_SECURE_NO_WARNINGS
+```
+- 문자(열) 입력 함수의 보안 경고 무시용
+```c
+#include <stdio.h>
+```
+- stdio.h 파일을 포함하라
+```c
+typedef enum position {
+	Up = 1, Down, Left, Right
+} Position;
+```
+- 사용하고자 하는 기호 상수들을 열거형을 통해 정의
+```c
+void showCurrentPosition(Position current);
+```
+- 현재 위치를 출력하는 함수
+```c
+int main(void)
+```
+- main 함수 시작
+```c
+	Position direction = Up;
+```
+- 현재 위치 지정
+```c
+	while (1)
+```
+- 무한 루프 시작
+```c
+		if ((direction != Up) && (direction != Down) && (direction != Left) && (direction != Right))
+			break;
+```
+- 알맞지 않은 입력이면 루프 종료
+```c
+		showCurrentPosition(direction);
+```
+- 현재 위치를 출력하는 함수 호출
+```c
+		fputs("이동방향 위(1) 아래(2) 왼쪽(3) 오른쪽(4): ", stdout);
+		scanf("%d", &direction);
+```
+- 이동 방향을 묻고 현재 위치로 저장함
+```c
+	puts("종료");
+```
+- 루프 종료 후 안내문 출력
+```c
+	return 0;
+```
+- 0을 반환하고 main 함수 정상 종료
+```c
+void showCurrentPosition(Position current) {
+	switch (current)
+	{
+	case Up:
+		puts("현재방향: 위");
+		break;
+	case Down:
+		puts("현재방향: 아래");
+		break;
+	case Left:
+		puts("현재방향: 왼쪽");
+		break;
+	case Right:
+		puts("현재방향: 오른쪽");
+		break;
+	}
+{
+```
+- 현재 위치를 출력하는 함수. 사용자가 숫자로 받은 상수에 짝지어진 열거형 상수를 이용.
+- 보기에는 문자(기호)이지만 내부적으로 상수로 처리함.
+
+### 실행결과
+<img width="374" height="170" alt="image" src="https://github.com/user-attachments/assets/3f95e67e-78f4-490f-8745-0e503276f863" />
+
 
 
