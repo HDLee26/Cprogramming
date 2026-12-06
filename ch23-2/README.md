@@ -129,3 +129,56 @@ StdGrade getBestStd(StdGrade* stdArr, size_t n) {
 ### 실행결과
 <img width="348" height="364" alt="image" src="https://github.com/user-attachments/assets/72517bda-4289-4796-bb4e-f742e90d83bb" />
 
+# 실습과제 3
+```c
+#define _CRT_SECURE_NO_WARNINGS
+#pragma warning(disable:6031)
+```
+- 문자열 관련 함수들의 보안 경고 무시용 & 리턴값 관련 경고 방지용
+```c
+#include <stdio.h>
+```
+- stdio.h 파일 포함하라
+```c
+union ubox {
+	unsigned int rbuf;
+	char mem[4];
+};
+```
+- 4바이트 부호 없는 정수 저장할 rbuf와 1바이트씩 가리킬 mem을 가진 공용체 정의
+```c
+int main(void)
+```
+- main 함수 시작
+```c
+	union ubox hex;
+``` 
+- 공용체 변수 hex 선언
+```c
+	fputs("16진수 정수를 입력하시오(4바이트): ", stdout);
+	scanf("%x", &hex.rbuf);
+```
+- 16진수 정수를 입력 받아 공용체 변수 hex의 멤버 rbuf에 저장
+```c
+	fputs("리틀엔디안\n", stdout);
+	for (int i = 3; i >= 0; i--)
+		printf("%d번째 바이트: %x \n", i+1, hex.mem[i]);
+```
+- 상위 바이트부터 출력. i == -1 이 되어야 하기 때문에 size_t로 선언할 수 없음. 
+```c
+	fputs("메모리 순서: ", stdout);
+	for (size_t i = 0; i < sizeof hex.mem; i++)
+		printf("%02x ", (unsigned int)hex.mem[i]);
+	putchar('\n');
+```
+- 실제 메모리에 담긴 순서대로 출력.
+```c
+	return 0;
+```
+- 0을 반환하고 main 함수 정상 종료
+
+### 실행결과
+<img width="392" height="151" alt="image" src="https://github.com/user-attachments/assets/07db97a6-28a2-4ec9-b2d7-ad4a12323630" />
+
+
+
