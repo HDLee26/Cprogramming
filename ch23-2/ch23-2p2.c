@@ -1,3 +1,4 @@
+// 3명의 정보를 입력 받아 평균점수를 계산하고, 평균점수가 가장 높은 사람의 정보를 출력하는 프로그램
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 
