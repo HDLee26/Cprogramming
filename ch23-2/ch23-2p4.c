@@ -1,4 +1,5 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
+// 열거형 연습
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
 typedef enum position
