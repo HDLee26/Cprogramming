@@ -1,4 +1,5 @@
-﻿#pragma warning(disable:6031)
+// 파일입출력 연습
+#pragma warning(disable:6031)
 #include <stdio.h>
 
 int main(void)
