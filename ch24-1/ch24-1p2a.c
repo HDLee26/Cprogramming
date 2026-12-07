@@ -38,9 +38,9 @@ void transferChar(FILE* fp)
 
 		if (after_period)
 		{
-			// 마침표 다음 문자를 검사하고 flag를 죽임
+			// 일단 flag를 죽임
 			after_period = 0;
-			// 공백 문자는 출력하지 않고 다음 문자로 넘어감
+			// 마침표 다음 문자가 공백 문자는 출력하지 않고 다음 문자로 넘어감
 			if (ch == ' ')
 				continue;
 		}
