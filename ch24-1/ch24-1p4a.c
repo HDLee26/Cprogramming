@@ -5,7 +5,6 @@
 #pragma warning(disable:6031)
 
 #include <stdio.h>
-#include <string.h>
 
 void transferChar(FILE* des, FILE* src);
 
