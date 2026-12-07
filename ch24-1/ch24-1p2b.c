@@ -6,7 +6,6 @@
 int main(void)
 {
 	char phrase[500];
-	size_t i;
 
 	FILE* fp = fopen("24-1-2test.txt", "rt");
 	if (!fp)
@@ -21,7 +20,7 @@ int main(void)
 		return 2;
 	}
 
-	for (i = 0; phrase[i] != '\0'; i++)
+	for (size_t i = 0; phrase[i] != '\0'; i++)
 	{
 		if (phrase[i] == '.' && phrase[i+1] == ' ')
 			phrase[i + 1] = '\n';
