@@ -1,5 +1,6 @@
 // a.txt에 있는 문자들을 하나씩 b.txt로 옮기는 프로그램
 // transferChar의 오류 코드 추가해야 함. 오류랑 EOF 구분할 수 있게.
+// 파일열고 닫는 건 굳이 함수 따로 만들 필요있나 싶긴함.
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 #include <stdio.h>
