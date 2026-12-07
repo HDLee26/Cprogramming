@@ -161,4 +161,88 @@ void transferChar(FILE* inp, FILE* out)
 ### 실행결과
 <img width="333" height="120" alt="image" src="https://github.com/user-attachments/assets/714e9893-0374-40f2-8a90-c12c189e4b13" />
 
+# 실습과제 2
+```c
+#define _CRT_SECURE_NO_WARNINGS
+#pragma warning(disable:6031)
+```
+- 문자(열) 입력 함수 경고 방지용 & 리턴값 관련 경고 방지용
+```c
+#include <stdio.h>
+```
+- stdio.h 헤더 파일을 포함하라
+```c
+void transferChar(FILE* fp);
+```
+- 문자를 하나씩 옮겨서 출력하는 함수 
+```c
+int main(void)
+```
+- main 함수 시작
+```c
+	FILE* fp = fopen("24-1-2test.txt", "rt");
+	if (!fp) {
+		puts("파일 열기 실패");
+		return 1;
+	}
+```
+- 미리 작성해둔 텍스트파일에 대한 스트림 생성
+```c
+	transferChar(fp);
+```
+- 텍스트 파일에서 문자를 하나씩 읽고 모니터에 출력하는 함수
+```c
+	if (fclose(fp) == EOF) {
+		puts("파일 닫기 실패");
+		return 2;
+	}
+```
+- 스트림 해제
+```c
+	return 0;
+```
+- 0을 반환하고 main 함수 정상 종료
+```c
+void transferChar(FILE* fp)
+	int ch = 0;
+	int after_period = 0;
+```
+- 문자 하나 저장해둘 변수. EOF 저장을 위해 int형으로 선언.
+- 마침표가 나왔는지 안나왔는지 체크할 플래그 변수
+```c
+	while (1)
+```
+- 무한 루프 시작
+```c
+		ch = fgetc(fp);
+```
+- 문자 하나 가져와서
+```c
+		if (ch == EOF)
+			break;
+```
+- 파일 끝이면 루프 탈출
+```c
+		if (after_period)
+			after_period = 0;
+```
+- 일단 플래그를 죽임
+```c
+			if (ch == ' ')
+				continue;
+```
+- 마침표 다음 문자가 공백 문자이면 출력하지 않고 다음 문자로 넘어감
+```c
+		putchar(ch);
+```
+- 정상적이면 문자 계속 출력
+```c
+		if (ch == '.') {
+			putchar('\n');
+			after_period = 1;
+		}
+```
+-  마침표 출력하고 '\n' 추가로 출력한 후 플래그를 살림
+
+
 
