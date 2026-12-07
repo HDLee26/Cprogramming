@@ -1,3 +1,4 @@
+// 텍스트 파일에서 텍스트 파일로 내용 옮기는 프로그램인데
 // 마침표로 문장구분하기 a fgetc, putchar
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
