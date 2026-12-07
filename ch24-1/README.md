@@ -368,87 +368,111 @@ int main(void)
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
 ```
--
+- 문자(열) 입력 함수 경고 방지용 & 리턴값 관련 경고 방지용
 ```c
 #include <stdio.h>
 ```
--
+- stdio.h 헤더파일을 포함하라
+```c
+void transferChar(FILE* des, FILE* src);
+```
+- src 텍스트 파일에서 des 텍스트파일로 내용을 옮기는 함수
 ```c
 int main(void)
 ```
--
+- main 함수 시작
 ```c
-	char str[300];
-```
--
-```c
-	fputs("저장할 문자열을 입력하세요: ", stdout);
-```
--
-```c
-	if (!(fgets(str, sizeof str, stdin)))
-```
--
-```c
-		fprintf(stderr, "입력 오류");
-```
--
-```c
-		return 1;
-```
--
-```c
-	FILE* fp = fopen("24-1-3result.txt", "w");
-```
--
-```c
-	if (!fp)
-```
--
-```c
+	FILE* ifp = fopen("24-1-2test.txt", "r");
+	if (!ifp) {
 		fprintf(stderr, "파일 열기 실패");
+		return 1;
+	}
 ```
--
+- 미리 작성해둔 파일에 대해 읽기모드로 스트림 생성
 ```c
-		return 2;
+	FILE* ofp = fopen("24-1-4result.txt", "w");
+	if (!ofp) {
+		fprintf(stderr, "파일 열기 실패");
+		return 1;
+	}
 ```
--
+- 문자열을 복사받는 텍스트 파일에 대해 쓰기모드로 스트림 생성.
 ```c
-	for (size_t i = 0; str[i] != '\0'; i++)
+	transferChar(ofp, ifp);
 ```
--
+- ifp에서 ofp로 텍스트 내용을 옮기는 함수
 ```c
-		if (str[i] == ' ')
-```
--
-```c
-			fputc('\n', fp);
-```
--
-```c
-			continue;
-```
--
-```c
-		fputc(str[i], fp);
-```
--
-```c
-	if (fclose(fp) == EOF)
-```
--
-```c
+	if (fclose(ifp) == EOF) {
 		fprintf(stderr, "파일 닫기 실패");
-```
--
-```c
 		return 3;
+	}
+	if (fclose(ofp) == EOF) {
+		fprintf(stderr, "파일 닫기 실패");
+		return 3;
+	}
 ```
--
+- 스트림 해제
+```c
+	puts("내용 복붙 완료");
+```
+- 안내문 출력
 ```c
 	return 0;
 ```
--  
+- 0을 반환하고 main 함수 정상 종료
+```c
+void transferChar(FILE* des, FILE* src)
+```
+- ch24-1p2 함수 재활용
+```c
+	int ch = 0;
+	int after_period = 0;
+```
+- 문자 하나 저장할 변수. EOF 처리를 위해 int형으로 선언
+- 마침표를 지났느지 안 지났는지 체크할 플래그 변수
+```c
+	while (1)
+```
+- 무한루프 시작
+```c
+		ch = fgetc(src);
+		if (ch == EOF) 
+			break;
+```
+- 문자 하나 가져와서 파일 끝이면 무한 루프 종료
+```c
+		if (after_period)
+```
+- 마침표를 지나면
+```c
+			after_period = 0;
+```
+- 일단 플래그를 끄고
+```c
+			if (ch == ' ')
+```
+- 마침표 다음 문자가 공백이면
+```c
+				continue;
+```
+- 출력하지 않고 다음 문자로 넘어감
+```c
+		fputc(ch, des);
+```
+- 그렇지 않은 다른 경우에서는 그냥 des텍스트 파일에 받은 문자를 씀
+```c
+		if (ch == '.') {
+			fputc('\n', des);
+			after_period = 1;
+		}
+```
+-  ch에 들어온 문자가 마침표이면 일단 \n des텍스파일에 쓰고, 플래그 세움
+
+### 실행결과 
+<img width="168" height="42" alt="image" src="https://github.com/user-attachments/assets/6076f3e4-b431-4899-9260-0b2a29a131d0" />
+<img width="213" height="123" alt="image" src="https://github.com/user-attachments/assets/57d3cd45-a259-4b17-9ecf-8978bc15437f" />
+
+
 
 
 
