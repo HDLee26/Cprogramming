@@ -1,1 +1,164 @@
+# 실습과제 1
+```c
+#define _CRT_SECURE_NO_WARNINGS
+#pragma warning(disable:6031)
+```
+- 문자(열) 입력 함수 경고 방지용 & 리턴값 관련 경고 방지용
+```c
+#include <stdio.h>
+#include <string.h>
+#include <limits.h>
+```
+- stdio.h string.h limits.h 파일을 포함하라.
+- limits.h 는 INT_MAX를 쓰기 위해 넣음.
+```c
+int inputFileName(char* FileName, size_t size);
+FILE* OpenFile(char* FileName, char* mode);
+int CloseFile(FILE* Stream);
+void transferChar(FILE* inp, FILE* out);
+```
+- 텍스트파일명을 입력 받는 함수
+- 스트림 생성하는 함수
+- 스트림 해제하는 함수
+- 문자를 하나씩 옮기는 함수
+```c
+int main(void)
+```
+- main 함수 시작
+```c
+	char copFileName[20];
+	char outFileName[20];
+```
+- 복사할 문자열이 담긴 텍스트파일명을 저장할 배열 선
+- 문자열을 붙여넣을 곳의 텍스트파일명을 저장할 배열 선언
+```c
+	FILE* ifp = NULL;
+	FILE* ofp = NULL;
+```
+- 읽기모드로 열 파일의 주소를 저장할 구조체 포인터 선언
+- 쓰기모드로 열 파일의 주소를 저장할 구조체 포인터 선언
+```c
+	fputs("복사할 파일명: ", stdout);
+	if (!(inputFileName(copFileName, sizeof(copFileName)))) {
+		puts("입력 오류");
+		return 1;
+  }
+```
+- 문자열을 복사할 파일명을 copFileName에 저장
+```c
+	fputs("복사받을 파일명: ", stdout);
+	if (!(inputFileName(outFileName, sizeof(outFileName)))) {
+		puts("입력 오류");
+		return 1;
+  }
+```
+- 문자열을 복사받을 파일명을 outFileName에 저장
+```c
+	if (!(ifp = OpenFile(copFileName, "rt"))) {
+		puts("파일 열기 실패");
+		return 2;
+  }
+```
+- copFileName에 담긴 텍스트파일명을 찾아 스트림을 생성하고 주소를 넘김
+```c
+	if (!(ofp = OpenFile(outFileName, "rt"))) {
+		puts("파일 열기 실패");
+		return 2;
+  }
+```
+- outFileName에 담긴 텍스트파일명을 찾아 스트림을 생성하고 주소를 넘김
+```c
+	transferChar(ifp, ofp);
+```
+- copFileName에서 outFileName으로 문자를 하나씩 옮기는 함수 
+```c
+	if (!(CloseFile(ifp))) {
+		puts("파일 닫기 실패");
+		return 3;
+  }
+```
+- ifp에 담긴 스트림을 해제
+```c
+	if (!(CloseFile(ofp))) {
+		puts("파일 닫기 실패");
+		return 3;
+  }
+```
+- ofp에 담긴 스트림을 해제
+```c
+	puts("a.txt파일을 b.txt파일로 복사했습니다.");
+```
+- 안내문
+```c
+	return 0;
+```
+- 0을 반환하고 main 함수 정상 종료
+```c
+int inputFileName(char* FileName, size_t size)
+```
+- 텍스트파일명을 입력 받아 저장하는 함수
+```c
+	if (size < 2 || size > INT_MAX)
+		return 0;
+```
+- size_t형 변수를 int형으로 변환하기 전에 범위 체크
+```c
+	if (!(fgets(FileName, (int)size, stdin)))
+		return 0;
+```
+- 읽기 오류거나 EOF이면 0을 반환
+```c
+	FileName[strcspn(FileName, "\n")] = '\0';
+```
+- 입력 받은 문자열에 '\n'을 '\0'으로 바꿔 저장
+```c
+	return 1;
+```
+- 정상적으로 작동하면 1을 반환
+```c
+FILE* OpenFile(char* FileName, char* mode) {
+	FILE* fp = fopen(FileName, mode);
+	return fp;
+}
+```
+- 스트림을 생성하는 함수
+- 스트림을 생성하고 주소 반환 (정상 주소 or NULL)
+```c
+int CloseFile(FILE* Stream) {
+	if (fclose(Stream) == EOF)
+		return 0;
+	return 1;
+}
+```
+- 스트림을 해제하는 함수
+```c
+void transferChar(FILE* inp, FILE* out)
+```
+- 문자 하나씩 옮기는 함수
+```c
+	char ch;
+```
+- 각 문자 한번 저장할 변수
+```c
+	while (1) {
+```
+- 무한루프 시작
+```c
+		ch = fgetc(inp);
+		if (ch == EOF) {
+			puts("읽기 오류 혹은 파일 끝");
+			break;
+    }
+```
+- inp 파일에서 문자 하나 읽어서
+```c
+		fputc(ch, out);
+  }
+```
+-  out파일에 하나씩 붙여넣음
+-  transfer함수에 오류랑 EOF 구분하도록 코드 추가해야 함.
+
+### 실행결과
+<img width="333" height="120" alt="image" src="https://github.com/user-attachments/assets/714e9893-0374-40f2-8a90-c12c189e4b13" />
+
 
