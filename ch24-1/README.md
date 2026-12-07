@@ -161,7 +161,7 @@ void transferChar(FILE* inp, FILE* out)
 ### 실행결과
 <img width="333" height="120" alt="image" src="https://github.com/user-attachments/assets/714e9893-0374-40f2-8a90-c12c189e4b13" />
 
-# 실습과제 2
+# 실습과제 2-a
 ```c
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:6031)
@@ -243,6 +243,66 @@ void transferChar(FILE* fp)
 		}
 ```
 -  마침표 출력하고 '\n' 추가로 출력한 후 플래그를 살림
+
+# 실습과제 2-b
+```c
+#define _CRT_SECURE_NO_WARNINGS
+#pragma warning(disable:6031)
+```
+- 문자(열) 입력 함수 경고 방지용 & 리턴값 관련 경고 방지용
+```c
+#include <stdio.h>
+```
+- stdio.h 헤더 파일을 포함하라
+```c
+int main(void)
+```
+- main 함수 시작
+```c
+	char phrase[500];
+```
+- 텍스트파일의 문장들을 통째로 저장할 배열
+```c
+	FILE* fp = fopen("24-1-2test.txt", "rt");
+	if (!fp) {
+		puts("파일 열기 실패");
+		return 1;
+	]
+```
+- 미리 작성해둔 텍스트파일을 읽기 모드로 스트림 생성
+```c
+	if (!(fgets(phrase, sizeof phrase, fp))) {
+		puts("읽기 오류");
+		return 2;
+	}
+```
+- 텍스트파일의 내용들을 통째로 배열에 저장
+```c
+	for (size_t i = 0; phrase[i] != '\0'; i++) {
+		if (phrase[i] == '.' && phrase[i+1] == ' ')
+			phrase[i + 1] = '\n';
+	}
+```
+- '.' ' ' 연달아 나오면 ' ' 자리에 '\n'대신 저장함
+- 저장된 문자열의 마지막 부분에 도달해도 그자리는 어차피 fgets 탓에 '\0'이라 문제없음.
+```c
+	puts(phrase);
+```
+- 수정한 결과물을 출력
+```c
+	if (fclose(fp) == EOF) {
+		puts("파일 닫기 실패");
+		return 3;
+	}
+```
+- 연결해둔 스트림 해제
+```c
+	return 0;
+```
+- 0을 반환하고 main함수 정상 종료
+
+### 실행결과
+<img width="271" height="136" alt="image" src="https://github.com/user-attachments/assets/bec6f949-34ff-4181-8f21-1444d9146ad7" />
 
 
 
