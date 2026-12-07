@@ -304,5 +304,66 @@ int main(void)
 ### 실행결과
 <img width="271" height="136" alt="image" src="https://github.com/user-attachments/assets/bec6f949-34ff-4181-8f21-1444d9146ad7" />
 
+# 실습과제 3
+```c
+#define _CRT_SECURE_NO_WARNINGS
+#pragma warning(disable:6031)
+```
+- 문자(열) 입력 함수 경고 방지용 & 리턴값 관련 경고 방지용
+```c
+#include <stdio.h>
+```
+- stdio.h 헤더 파일을 포함하라
+```c
+int main(void)
+```
+- main 함수 시작
+```c
+	char str[300];
+```
+- 문자열 입력 받아 저장할 배열
+```c
+	fputs("저장할 문자열을 입력하세요: ", stdout);
+	if (!(fgets(str, sizeof str, stdin))) {
+		fprintf(stderr, "입력 오류");
+		return 1;
+	}
+```
+- 문자열 입력 받아 str에 저장
+```c
+	FILE* fp = fopen("24-1-3result.txt", "w");
+	if (!fp) {
+		fprintf(stderr, "파일 열기 실패");
+		return 2;
+	}
+```
+- 작성할 텍스트파일을 쓰기모드로 스트림 생성. (처음에는 파일이 존재하지 않으므로 알아서 파일도 만들어줌.)
+```c
+	for (size_t i = 0; str[i] != '\0'; i++) {
+		if (str[i] == ' ')
+			fputc('\n', fp);
+			continue;
+		fputc(str[i], fp);
+	}
+```
+- 한 글자씩 배열에서 꺼내서 파일에 쓰는데 공백 문자 있으면 '\n' 대신 쓰고 다음 문자로 넘어감.
+```c
+	if (fclose(fp) == EOF) {
+		fprintf(stderr, "파일 닫기 실패");
+		return 3;
+	}
+```
+- 스트림 해제
+```c
+	return 0;
+```
+- 0을 반환하고 main 함수 정상 종료
+
+### 실행결과
+<img width="474" height="43" alt="image" src="https://github.com/user-attachments/assets/5db0dd67-14ac-4c56-b0b0-a43a25dd8296" />
+<img width="98" height="109" alt="image" src="https://github.com/user-attachments/assets/0c10187a-8948-404e-845b-fe2c72f1e899" />
+
+
+
 
 
