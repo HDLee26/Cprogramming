@@ -363,6 +363,93 @@ int main(void)
 <img width="474" height="43" alt="image" src="https://github.com/user-attachments/assets/5db0dd67-14ac-4c56-b0b0-a43a25dd8296" />
 <img width="98" height="109" alt="image" src="https://github.com/user-attachments/assets/0c10187a-8948-404e-845b-fe2c72f1e899" />
 
+# 실습과제 4
+```c
+#define _CRT_SECURE_NO_WARNINGS
+#pragma warning(disable:6031)
+```
+-
+```c
+#include <stdio.h>
+```
+-
+```c
+int main(void)
+```
+-
+```c
+	char str[300];
+```
+-
+```c
+	fputs("저장할 문자열을 입력하세요: ", stdout);
+```
+-
+```c
+	if (!(fgets(str, sizeof str, stdin)))
+```
+-
+```c
+		fprintf(stderr, "입력 오류");
+```
+-
+```c
+		return 1;
+```
+-
+```c
+	FILE* fp = fopen("24-1-3result.txt", "w");
+```
+-
+```c
+	if (!fp)
+```
+-
+```c
+		fprintf(stderr, "파일 열기 실패");
+```
+-
+```c
+		return 2;
+```
+-
+```c
+	for (size_t i = 0; str[i] != '\0'; i++)
+```
+-
+```c
+		if (str[i] == ' ')
+```
+-
+```c
+			fputc('\n', fp);
+```
+-
+```c
+			continue;
+```
+-
+```c
+		fputc(str[i], fp);
+```
+-
+```c
+	if (fclose(fp) == EOF)
+```
+-
+```c
+		fprintf(stderr, "파일 닫기 실패");
+```
+-
+```c
+		return 3;
+```
+-
+```c
+	return 0;
+```
+-  
+
 
 
 
