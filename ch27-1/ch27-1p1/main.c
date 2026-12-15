@@ -1,3 +1,4 @@
+// 두 개의 정수를 입력 받아 더 큰 정수를 출력하는 프로그램
 #include "mylib.h"
 
 int main(void)
