@@ -44,7 +44,7 @@ void printArray(int arr[], int size)
 - C에서 const는 "값의 수정을 막는다"는 의미임. 컴파일 시 상수가 되는 것이 아님.
 
 # 배열 원소 정렬
-```
+```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -93,7 +93,7 @@ int main(void)
 - 원본 배열을 보존해야 하면 원소들을 새 배열에 통째로 복사하고 새 배열을 정렬하면 됨.
 
 # 원소 순위 매기기
-```
+```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
