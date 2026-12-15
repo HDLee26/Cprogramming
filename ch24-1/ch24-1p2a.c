@@ -41,11 +41,12 @@ void transferChar(FILE* fp)
 		{
 			// 일단 flag를 죽임
 			after_period = 0;
-			// 마침표 다음 문자가 공백 문자는 출력하지 않고 다음 문자로 넘어감
+			// 마침표 다음 문자가 스페이스이면 출력하지 않고 다음 문자로 넘어감
 			if (ch == ' ')
 				continue;
 		}
 
+		// 마침표가 나오면 마침표 출력하고 flag 세움
 		putchar(ch);
 		if (ch == '.')
 		{
