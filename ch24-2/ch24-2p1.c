@@ -11,14 +11,18 @@ typedef struct
 	double grade;
 } Person;
 
-void get_data(Person* s, size_t n);
+int get_data(Person* s, size_t n);
 void put_data(FILE* f, Person* s, size_t n);
 
 int main(void)
 {
 	Person std[3];
 
-	get_data(std, sizeof(std) / sizeof(std[0]));
+	if (!get_data(std, sizeof(std) / sizeof(std[0])))
+	{
+		puts("입력 오류");
+		return -3;
+	}
 
 	FILE* fp = fopen("24-2-1res.txt", "wt");
 	if (!fp)
@@ -39,14 +43,20 @@ int main(void)
 	return 0;
 }
 
-void get_data(Person* s, size_t n)
+int get_data(Person* s, size_t n)
 {
+	int return_error;
+
 	for (size_t i = 0; i < n; i++)
 	{
 		fputs("이름, 학번, 학점 입력: ", stdout);
-		scanf("%s %d %lf", s[i].name, &s[i].stdId, &s[i].grade);
+		return_error = scanf("%s %d %lf", s[i].name, &s[i].stdId, &s[i].grade);
 		// %s는 앞에 있는 공백문자는 무시하니까 getchar(); 필요없음.
+		if (return_error != 3)
+			return 0;
+		// 입력 받은 인자가 3개인지만 체크함. 이외 입력오류는 체크 못함.
 	}
+	return 1;
 }
 
 void put_data(FILE* f, Person* s, size_t n)
