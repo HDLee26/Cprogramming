@@ -44,7 +44,6 @@ void printArray(int arr[], int size)
 - C에서 const는 "값의 수정을 막는다"는 의미임. 컴파일 시 상수가 되는 것이 아님.
 
 # 배열 원소 정렬
-## 선택 정렬
 ```
 #include <stdio.h>
 #include <stdlib.h>
@@ -93,7 +92,6 @@ int main(void)
 - 비교할 원소 중에서 가장 큰 걸 배열 앞에 둠. 나머지 원소에 대해서 계속 반복.
 - 원본 배열을 보존해야 하면 원소들을 새 배열에 통째로 복사하고 새 배열을 정렬하면 됨.
 
-```
 # 원소 순위 매기기
 ```
 #include <stdio.h>
