@@ -42,4 +42,95 @@ void printArray(int arr[], int size)
 
 ```
 - C에서 const는 "값의 수정을 막는다"는 의미임. 컴파일 시 상수가 되는 것이 아님.
+
+# 배열 원소 정렬
+## 선택 정렬
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define SIZE 10
+
+int main(void)
+{
+    int arr[SIZE];
+
+    srand((unsigned int)time(NULL));
+
+    printf("정렬 전: ");
+    for (int i = 0; i < SIZE; i++) {
+        arr[i] = rand() % 100 + 1;  // 1~100 사이의 정수
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    for (int i = 0; i < SIZE - 1; i++) {
+        int maxIndex = i;  // 아직 정렬하지 않은 구간의 첫 위치
+
+        // arr[i]부터 배열 끝까지에서 최댓값의 위치 찾기
+        for (int j = i + 1; j < SIZE; j++) {
+            if (arr[j] > arr[maxIndex]) {
+                maxIndex = j;
+            }
+        }
+
+        // 찾은 최댓값을 현재 구간의 맨 앞에 놓기
+        int temp = arr[i];
+        arr[i] = arr[maxIndex];
+        arr[maxIndex] = temp;
+    }
+
+    printf("정렬 후: ");
+    for (int i = 0; i < SIZE; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    return 0;
+}
+```
+- 비교할 원소 중에서 가장 큰 걸 배열 앞에 둠. 나머지 원소에 대해서 계속 반복.
+- 원본 배열을 보존해야 하면 원소들을 새 배열에 통째로 복사하고 새 배열을 정렬하면 됨.
+
+```
+# 원소 순위 매기기
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define SIZE 10
+
+int main(void)
+{
+    int arr[SIZE];
+    int rank[SIZE];
+
+    srand((unsigned int)time(NULL));
+
+    for (int i = 0; i < SIZE; i++) {
+        arr[i] = rand() % 100 + 1;  // 1~100 사이의 정수
+    }
+
+    for (int i = 0; i < SIZE; i++) {
+        rank[i] = 1;  // 자기보다 큰 값이 없으면 1위
+
+        for (int j = 0; j < SIZE; j++) {
+            if (arr[j] > arr[i]) {
+                rank[i]++;
+            }
+        }
+    }
+
+    printf("인덱스\t값\t순위\n");
+    for (int i = 0; i < SIZE; i++) {
+        printf("%d\t%d\t%d위\n", i, arr[i], rank[i]);
+    }
+
+    return 0;
+}
+```
+- 각 원소의 순위는 '자기보다 큰 원소의 개수' + 1 임.
+
 ### 동적 할당 // 26.10.07 나중에 배우고 업데이트
